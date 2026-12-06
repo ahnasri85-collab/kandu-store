@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kandu Store | فروشگاه پوشاک بانوان</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffaf8;color:#292323}
+header{background:#fff;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000c;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:#a34e66}
+nav a{margin:0 10px;text-decoration:none;color:#444;font-size:14px}
+.cart{background:#a34e66;color:white;padding:12px 18px;border-radius:25px;border:0;cursor:pointer}
+.hero{padding:75px 8%;background:linear-gradient(120deg,#f6dce1,#f9eee8);text-align:center}
+.hero h1{font-size:38px;color:#71394d}
+.hero p{font-size:17px;line-height:2;color:#684e53}
+.btn{display:inline-block;background:#a34e66;color:white;padding:14px 28px;border-radius:25px;text-decoration:none;border:0;cursor:pointer}
+section{padding:45px 7%}
+h2{text-align:center;color:#71394d;margin-bottom:30px}
+.categories{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.category{background:#f8e9eb;padding:17px 25px;border-radius:15px;color:#71394d}
+.search{display:block;width:100%;max-width:500px;margin:20px auto;padding:15px;border:1px solid #e8cdd3;border-radius:25px;font-size:15px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.product{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 18px #0000000c;text-align:center;padding-bottom:20px}
+.photo{height:210px;background:linear-gradient(135deg,#f5dce1,#f4e9e1);display:flex;align-items:center;justify-content:center;color:#9a6172;font-size:55px}
+.product h3{font-size:17px}
+.price{color:#a34e66;font-weight:bold}
+.product button{background:#a34e66;color:white;border:0;border-radius:20px;padding:11px 22px;cursor:pointer}
+.about{background:#f9eeee;text-align:center;line-height:2}
+footer{background:#382b31;color:white;text-align:center;padding:30px;line-height:2}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KANDU STORE</div>
+<nav>
+<a href="#">خانه</a>
+<a href="#categories">دسته‌بندی</a>
+<a href="#products">محصولات</a>
+<a href="#about">درباره ما</a>
+</nav>
+<button class="cart" onclick="showCart()">سبد خرید 🛍️ (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero">
+<h1>به Kandu Store خوش آمدید</h1>
+<p>زیبایی، ظرافت و انتخابی متفاوت برای بانوان خوش‌سلیقه</p>
+<p>جدیدترین محصولات پوشاک بانوان را اینجا پیدا کنید.</p>
+<a class="btn" href="#products">مشاهده محصولات</a>
+</div>
+
+<section id="categories">
+<h2>دسته‌بندی محصولات</h2>
+<div class="categories">
+<div class="category">👗 لباس زنانه</div>
+<div class="category">🧥 مانتو و پوشش</div>
+<div class="category">👜 کیف و اکسسوری</div>
+<div class="category">👚 لباس راحتی</div>
+</div>
+</section>
+
+<section id="products">
+<h2>محصولات فروشگاه</h2>
+<input class="search" id="search" placeholder="نام محصول را جستجو کنید..." oninput="filterProducts()">
+<div class="products" id="productList"></div>
+</section>
+
+<section class="about" id="about">
+<h2>چرا Kandu Store؟</h2>
+<p>ما در Kandu Store تلاش می‌کنیم تجربه‌ای دلنشین از خرید آنلاین پوشاک و محصولات منتخب بانوان فراهم کنیم.</p>
+</section>
+
+<footer>
+<h3>KANDU STORE</h3>
+<p>فروشگاه اینترنتی کندو</p>
+<p>خریدی آسان، انتخابی زیبا</p>
+<p>© تمامی حقوق محفوظ است.</p>
+</footer>
+
+<script>
+const products=[
+{name:"مانتو زنانه",price:890000,icon:"👗"},
+{name:"شومیز زنانه",price:590000,icon:"👚"},
+{name:"ست لباس راحتی",price:750000,icon:"🌸"},
+{name:"کیف زنانه",price:680000,icon:"👜"},
+{name:"شال و روسری",price:320000,icon:"🧣"},
+{name:"لباس مجلسی",price:1250000,icon:"✨"}
+];
+
+let cart=[];
+
+function render(items){
+document.getElementById("productList").innerHTML=items.map((p,i)=>`
+<div class="product">
+<div class="photo">${p.icon}</div>
+<h3>${p.name}</h3>
+<p class="price">${p.price.toLocaleString("fa-IR")} تومان</p>
+<button onclick="addToCart('${p.name}')">افزودن به سبد خرید</button>
+</div>`).join("");
+}
+
+function addToCart(name){
+cart.push(name);
+document.getElementById("count").textContent=cart.length.toLocaleString("fa-IR");
+alert("محصول به سبد خرید اضافه شد.");
+}
+
+function showCart(){
+if(cart.length===0){
+alert("سبد خرید شما خالی است.");
+return;
+}
+alert("محصولات سبد خرید:\n"+cart.join("\n")+"\n\nاین نسخه نمایشی است و پرداخت هنوز فعال نشده است.");
+}
+
+function filterProducts(){
+const q=document.getElementById("search").value.trim();
+render(products.filter(p=>p.name.includes(q)));
+}
+
+render(products);
+</script>
+</body>
+</html>

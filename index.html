@@ -39,22 +39,40 @@ a{color:inherit;text-decoration:none}
 <main>
 <section class="hero" id="home"><div class="hero-photo"><img src="images/product-2.webp" alt="لباس شب ماکسی سبز زیتونی با تزئینات ظریف"></div><div class="hero-copy"><div class="eyebrow">K A N D U&nbsp; S T O R E</div><h1>مجموعه جدید</h1><p>لباس‌های مجلسی و کت‌وشلوار زنانه</p><div class="ornament">──── ❖ ────</div><a href="#products" class="cta">مشاهده محصولات <span>‹</span></a></div></section>
 <div class="benefits"><div class="benefit"><b>♧</b><span>ارسال و پیگیری سفارش</span></div><div class="benefit"><b>◇</b><span>انتخاب‌های خاص و شیک</span></div><div class="benefit"><b>♧</b><span>پشتیبانی و مشاوره</span></div><div class="benefit"><b>✧</b><span>توجه به جزئیات و کیفیت</span></div></div>
-<section class="products-section" id="products"><div class="section-title"><h2>منتخب کندو</h2></div><div class="product-grid">
-<article class="product"><div class="product-image"><img src="images/product-1.webp" alt="کت‌وشلوار مجلسی مشکی با گلدوزی سفید"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>کت‌وشلوار مجلسی مشکی</h3><button class="details" onclick="showDetails('کت‌وشلوار مجلسی مشکی')">مشاهده جزئیات</button></article>
-<article class="product"><div class="product-image"><img src="images/product-2.webp" alt="ماکسی مجلسی سبز زیتونی سنگ‌دوزی‌شده"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>ماکسی مجلسی سبز زیتونی</h3><button class="details" onclick="showDetails('ماکسی مجلسی سبز زیتونی')">مشاهده جزئیات</button></article>
-<article class="product"><div class="product-image"><img src="images/product-3.webp" alt="کت‌وشلوار مجلسی آبی روشن"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>کت‌وشلوار مجلسی آبی روشن</h3><button class="details" onclick="showDetails('کت‌وشلوار مجلسی آبی روشن')">مشاهده جزئیات</button></article>
-<article class="product"><div class="product-image"><img src="images/product-4.webp" alt="کت‌وشلوار مجلسی سفید"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>کت‌وشلوار مجلسی سفید</h3><button class="details" onclick="showDetails('کت‌وشلوار مجلسی سفید')">مشاهده جزئیات</button></article>
-<article class="product"><div class="product-image"><img src="images/product-5.webp" alt="ماکسی مجلسی شامپاینی"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>ماکسی مجلسی شامپاینی</h3><button class="details" onclick="showDetails('ماکسی مجلسی شامپاینی')">مشاهده جزئیات</button></article>
-<article class="product"><div class="product-image"><img src="images/product-6.webp" alt="ماکسی مجلسی مشکی"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>ماکسی مجلسی مشکی</h3><button class="details" onclick="showDetails('ماکسی مجلسی مشکی')">مشاهده جزئیات</button></article>
-</div></section>
+<section class="products-section" id="products"><div class="section-title"><h2>منتخب کندو</h2></div><div class="product-grid" id="productGrid" aria-live="polite"></div></section>
 <section class="promo"><div class="english">K A N D U&nbsp; S T O R E</div><h2>انتخابی خاص برای مراسم‌های ویژه</h2><div class="ornament">──── ❖ ────</div></section>
 <section class="about" id="about"><h2>درباره کندو</h2><p>در کندو، مجموعه‌ای از لباس‌های شب و پوشاک مجلسی زنانه را با نگاهی به ظرافت، زیبایی و سلیقه خاص گرد هم آورده‌ایم. برای آگاهی از قیمت، سایزبندی و موجودی هر محصول با ما در ارتباط باشید.</p></section>
 </main>
 <footer id="contact"><div class="brand-name">KANDU STORE</div><div>کندو | لباس شب و پوشاک مجلسی</div><p>برای اطلاع از قیمت و ثبت سفارش، از طریق راه‌های ارتباطی فروشگاه با ما تماس بگیرید.</p><small>© تمامی حقوق برای کندو محفوظ است.</small></footer>
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeDetails()"><div class="modal-card"><h3 id="modalTitle">جزئیات محصول</h3><p>برای اطلاع از قیمت، سایزبندی و موجودی این محصول، لطفاً با فروشگاه کندو در ارتباط باشید.</p><button onclick="closeDetails()">متوجه شدم</button></div></div>
 <script>
-function toggleHeart(button){button.textContent=button.textContent==='♡'?'♥':'♡';button.style.color=button.textContent==='♥'?'#a34d4d':'#403329'}
 function showDetails(name){document.getElementById('modalTitle').textContent=name;document.getElementById('detailModal').classList.add('open')}
 function closeDetails(){document.getElementById('detailModal').classList.remove('open')}
+function toggleHeart(button){button.textContent=button.textContent==='♡'?'♥':'♡';button.style.color=button.textContent==='♥'?'#a34d4d':'#403329'}
+
+async function loadKanduProducts(){
+  const grid=document.getElementById('productGrid');
+  try{
+    const response=await fetch('catalog.json',{cache:'no-store'});
+    if(!response.ok) throw new Error('catalog.json could not be loaded');
+    const catalog=await response.json();
+    const activeCategories=new Set((catalog.categories||[]).filter(c=>c.active).map(c=>c.id));
+    const products=(catalog.products||[]).filter(p=>p.active && activeCategories.has(p.categoryId));
+    products.forEach(product=>{
+      const article=document.createElement('article'); article.className='product';
+      const imageWrap=document.createElement('div'); imageWrap.className='product-image';
+      const image=document.createElement('img'); image.src=product.image; image.alt=product.imageAlt||product.name; image.loading='lazy';
+      const heart=document.createElement('button'); heart.className='heart'; heart.type='button'; heart.setAttribute('aria-label','افزودن به علاقه‌مندی'); heart.textContent='♡'; heart.addEventListener('click',()=>toggleHeart(heart));
+      imageWrap.append(image,heart);
+      const heading=document.createElement('h3'); heading.textContent=product.name;
+      const details=document.createElement('button'); details.className='details'; details.type='button'; details.textContent='مشاهده جزئیات'; details.addEventListener('click',()=>showDetails(product.name));
+      article.append(imageWrap,heading,details); grid.appendChild(article);
+    });
+  }catch(error){
+    console.error('KANDU catalogue error:',error);
+    grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#806f5e">نمایش محصولات در حال حاضر ممکن نیست. لطفاً صفحه را دوباره بارگذاری کنید.</p>';
+  }
+}
+loadKanduProducts();
 </script>
 </body></html>

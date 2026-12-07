@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "currency": "IRR",
+  "categories": [
+    {
+      "id": "women",
+      "label": "پوشاک زنانه",
+      "active": true,
+      "subcategories": [
+        {
+          "id": "women-evening-dresses",
+          "label": "لباس شب و ماکسی",
+          "active": true
+        },
+        {
+          "id": "women-formal-suits",
+          "label": "کت‌وشلوار مجلسی",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "men",
+      "label": "پوشاک مردانه",
+      "active": false,
+      "subcategories": []
+    },
+    {
+      "id": "accessories",
+      "label": "اکسسوری",
+      "active": false,
+      "subcategories": []
+    },
+    {
+      "id": "bags",
+      "label": "کیف",
+      "active": false,
+      "subcategories": []
+    },
+    {
+      "id": "shoes",
+      "label": "کفش",
+      "active": false,
+      "subcategories": []
+    }
+  ],
+  "products": [
+    {
+      "id": "knd-001",
+      "name": "کت‌وشلوار مجلسی مشکی",
+      "categoryId": "women",
+      "subcategoryId": "women-formal-suits",
+      "image": "images/product-1.webp",
+      "imageAlt": "کت‌وشلوار مجلسی مشکی با گلدوزی سفید",
+      "active": true,
+      "price": null,
+      "currency": "IRR",
+      "sizes": [],
+      "colors": [
+        "مشکی"
+      ],
+      "stock": null
+    },
+    {
+      "id": "knd-002",
+      "name": "ماکسی مجلسی سبز زیتونی",
+      "categoryId": "women",
+      "subcategoryId": "women-evening-dresses",
+      "image": "images/product-2.webp",
+      "imageAlt": "ماکسی مجلسی سبز زیتونی سنگ‌دوزی‌شده",
+      "active": true,
+      "price": null,
+      "currency": "IRR",
+      "sizes": [],
+      "colors": [
+        "سبز زیتونی"
+      ],
+      "stock": null
+    },
+    {
+      "id": "knd-003",
+      "name": "کت‌وشلوار مجلسی آبی روشن",
+      "categoryId": "women",
+      "subcategoryId": "women-formal-suits",
+      "image": "images/product-3.webp",
+      "imageAlt": "کت‌وشلوار مجلسی آبی روشن",
+      "active": true,
+      "price": null,
+      "currency": "IRR",
+      "sizes": [],
+      "colors": [
+        "آبی روشن"
+      ],
+      "stock": null
+    },
+    {
+      "id": "knd-004",
+      "name": "کت‌وشلوار مجلسی سفید",
+      "categoryId": "women",
+      "subcategoryId": "women-formal-suits",
+      "image": "images/product-4.webp",
+      "imageAlt": "کت‌وشلوار مجلسی سفید",
+      "active": true,
+      "price": null,
+      "currency": "IRR",
+      "sizes": [],
+      "colors": [
+        "سفید"
+      ],
+      "stock": null
+    },
+    {
+      "id": "knd-005",
+      "name": "ماکسی مجلسی شامپاینی",
+      "categoryId": "women",
+      "subcategoryId": "women-evening-dresses",
+      "image": "images/product-5.webp",
+      "imageAlt": "ماکسی مجلسی شامپاینی",
+      "active": true,
+      "price": null,
+      "currency": "IRR",
+      "sizes": [],
+      "colors": [
+        "شامپاینی"
+      ],
+      "stock": null
+    },
+    {
+      "id": "knd-006",
+      "name": "ماکسی مجلسی مشکی",
+      "categoryId": "women",
+      "subcategoryId": "women-evening-dresses",
+      "image": "images/product-6.webp",
+      "imageAlt": "ماکسی مجلسی مشکی",
+      "active": true,
+      "price": null,
+      "currency": "IRR",
+      "sizes": [],
+      "colors": [
+        "مشکی"
+      ],
+      "stock": null
+    }
+  ]
+}

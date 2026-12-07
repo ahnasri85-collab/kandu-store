@@ -1,107 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kandu Store | فروشگاه لباس زنانه</title>
+<meta name="theme-color" content="#f5eee4">
+<title>کندو | KANDU STORE — لباس شب و پوشاک مجلسی</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffaf7;color:#332b29}
-header{background:#fff;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;flex-wrap:wrap;gap:12px}
-.logo{font-size:27px;font-weight:bold;color:#a45c68}
-nav a{margin:0 10px;text-decoration:none;color:#51413f;font-size:14px}
-.hero{background:linear-gradient(120deg,#f3d9d5,#f8e9df);padding:75px 7%;text-align:center}
-.hero h1{font-size:36px;color:#75434d}
-.hero p{font-size:17px;line-height:2}
-.btn{display:inline-block;background:#a45c68;color:white;padding:13px 28px;border-radius:7px;text-decoration:none;border:0;cursor:pointer}
-section{padding:45px 6%}
-h2{text-align:center;color:#75434d;margin-bottom:30px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
-.product{background:white;border-radius:12px;padding:15px;text-align:center;box-shadow:0 3px 15px #0000000c}
-.photo{height:190px;background:#f4e7e2;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:65px}
-.product h3{font-size:16px}
-.price{color:#a45c68;font-weight:bold;margin:12px}
-.product button{background:#a45c68;color:white;border:0;padding:11px 20px;border-radius:6px;cursor:pointer}
-.about{text-align:center;line-height:2.2;background:#f8eeea}
-footer{background:#49383a;color:white;text-align:center;padding:25px;line-height:2}
-#cart{background:#fff;padding:15px;border-radius:10px;margin-top:20px;text-align:center}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--cream:#f6efe5;--ivory:#fffaf2;--gold:#ad8845;--gold-dark:#80602d;--ink:#30251d;--muted:#806f5e;--line:#e7dac7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{height:82px;padding:12px 4.5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:rgba(255,250,242,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:28px;align-items:center;font-size:14px}.nav a{padding:10px 0;transition:.2s}.nav a:hover{color:var(--gold-dark)}
+.brand{text-align:center;line-height:1.05}.brand-mark{font-family:'Playfair Display',serif;color:var(--gold-dark);font-size:34px;letter-spacing:3px}.brand-name{font-family:'Playfair Display',serif;font-size:23px;letter-spacing:2px;margin-top:3px}.brand-sub{font-family:'Playfair Display',serif;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:7px}
+.tools{display:flex;justify-content:flex-end;gap:18px;font-size:21px}.tools span{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}
+.hero{min-height:455px;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(100deg,#e9d8c3,#f8f0e5 56%,#f2e7d8);overflow:hidden}.hero-photo{min-height:455px;position:relative;background:#e8ddce}.hero-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 25%}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:45px 8%}.eyebrow{font-family:'Playfair Display',serif;letter-spacing:4px;color:var(--gold-dark);font-size:13px}
+.hero h1{font-size:36px;font-weight:600;margin:16px 0 8px;color:#5d421f}.hero p{font-size:20px;margin:0 0 30px}.ornament{color:var(--gold);letter-spacing:8px;margin:18px 0 25px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(110deg,#c7a45e,#94702f);color:white;padding:13px 34px;border-radius:28px;font-size:14px;box-shadow:0 7px 18px #9a7a3a2b}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);background:#fffaf3;border-bottom:1px solid var(--line);padding:19px 4%}.benefit{display:flex;justify-content:center;align-items:center;gap:12px;font-size:13px;border-left:1px solid var(--line)}.benefit:last-child{border:0}.benefit b{font-size:22px;color:var(--gold-dark);font-weight:400}
+.products-section{padding:38px 2.5% 48px}.section-title{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 0 26px}.section-title:before,.section-title:after{content:'';width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.section-title:after{transform:rotate(180deg)}.section-title h2{font-size:26px;margin:0;font-weight:600}
+.product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}.product{min-width:0;text-align:center}.product-image{position:relative;overflow:hidden;border-radius:13px;background:#eee3d5;aspect-ratio:3/4;box-shadow:0 4px 15px #5d442018}.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}.product:hover .product-image img{transform:scale(1.035)}
+.heart{position:absolute;top:10px;right:10px;border:0;background:#fff9f0e8;color:#403329;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}.product h3{font-size:13px;font-weight:600;margin:11px 2px 9px;min-height:26px}.details{display:inline-block;border:1px solid var(--gold);color:#745522;border-radius:20px;padding:6px 19px;font-size:11px;background:transparent;cursor:pointer;font-family:inherit}.details:hover{background:var(--gold);color:white}
+.promo{margin:0;background:linear-gradient(100deg,#e7d4bc,#f7eddf 50%,#e9d8c3);text-align:center;padding:32px 15px;color:#5d421f}.promo .english{font-family:'Playfair Display',serif;letter-spacing:4px;font-size:17px}.promo h2{font-size:23px;font-weight:500;margin:8px 0}
+.about{padding:42px 8%;text-align:center;line-height:2;color:var(--muted);max-width:900px;margin:auto}.about h2{color:var(--ink);font-size:22px}footer{background:#30271f;color:#f8eddd;text-align:center;padding:28px 15px;line-height:2}footer .brand-name{font-size:20px}footer small{color:#d4c3a9}
+.modal{display:none;position:fixed;inset:0;background:#1f1915a8;z-index:5;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-card{background:#fffaf2;border-radius:18px;padding:26px;max-width:420px;width:100%;text-align:center;box-shadow:0 15px 50px #0004}.modal-card h3{margin-top:0;color:#6b4c20}.modal-card p{line-height:2;color:#6e6255}.modal-card button{border:1px solid var(--gold);background:var(--gold);color:white;padding:9px 24px;border-radius:22px;font-family:inherit;cursor:pointer}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.hero h1{font-size:29px}.nav{gap:15px}}
+@media(max-width:600px){.topbar{height:auto;grid-template-columns:1fr auto;padding:13px 4%}.brand{grid-column:1;grid-row:1;text-align:right}.brand-mark{display:none}.brand-name{font-size:19px}.brand-sub{font-size:8px}.nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:22px;font-size:12px;padding-top:12px}.tools{grid-column:2;grid-row:1;gap:7px}.tools span{width:30px;height:30px;font-size:17px}.hero{grid-template-columns:1fr}.hero-photo{min-height:340px;grid-row:1}.hero-copy{padding:30px 6% 38px}.hero h1{font-size:28px}.hero p{font-size:17px}.benefits{grid-template-columns:repeat(2,1fr);gap:14px;padding:17px 5%}.benefit{font-size:11px;border:0;justify-content:flex-start}.products-section{padding:30px 3%}.section-title h2{font-size:22px}.section-title:before,.section-title:after{width:50px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.product h3{font-size:12px}.promo h2{font-size:19px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">KANDU STORE</div>
-<nav>
-<a href="#home">خانه</a>
-<a href="#products">محصولات</a>
-<a href="#about">درباره ما</a>
-<a href="#contact">تماس با ما</a>
-</nav>
+<header class="topbar">
+<nav class="nav"><a href="#home">خانه</a><a href="#products">محصولات</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a></nav>
+<a class="brand" href="#home" aria-label="کندو"><div class="brand-mark">K</div><div class="brand-name">KANDU STORE</div><div class="brand-sub">Luxury Evening Wear</div></a>
+<div class="tools" aria-label="ابزارها"><span title="سبد خرید">♧</span><span title="حساب کاربری">♙</span><span title="جستجو">⌕</span></div>
 </header>
-
-<div class="hero" id="home">
-<h1>به دنیای زیبای Kandu خوش آمدید</h1>
-<p>استایل خاص تو، انتخاب خاص تو 🌸<br>زیبایی و شیک‌پوشی را با ما تجربه کن.</p>
-<a href="#products" class="btn">مشاهده محصولات</a>
-</div>
-
-<section id="products">
-<h2>محصولات فروشگاه</h2>
-<div class="products">
-<div class="product">
-<div class="photo">👗</div>
-<h3>مانتو شیک زنانه</h3>
-<div class="price">۱,۲۵۰,۰۰۰ تومان</div>
-<button onclick="addToCart('مانتو شیک زنانه',1250000)">افزودن به سبد خرید</button>
-</div>
-<div class="product">
-<div class="photo">👚</div>
-<h3>شومیز مجلسی</h3>
-<div class="price">۸۵۰,۰۰۰ تومان</div>
-<button onclick="addToCart('شومیز مجلسی',850000)">افزودن به سبد خرید</button>
-</div>
-<div class="product">
-<div class="photo">👖</div>
-<h3>شلوار زنانه</h3>
-<div class="price">۹۵۰,۰۰۰ تومان</div>
-<button onclick="addToCart('شلوار زنانه',950000)">افزودن به سبد خرید</button>
-</div>
-<div class="product">
-<div class="photo">👜</div>
-<h3>کیف زنانه</h3>
-<div class="price">۱,۱۰۰,۰۰۰ تومان</div>
-<button onclick="addToCart('کیف زنانه',1100000)">افزودن به سبد خرید</button>
-</div>
-</div>
-<div id="cart">
-<strong>🛍️ سبد خرید</strong>
-<p id="cartItems">سبد خرید شما خالی است.</p>
-<strong id="total">مجموع: ۰ تومان</strong>
-</div>
-</section>
-
-<section class="about" id="about">
-<h2>درباره Kandu Store</h2>
-<p>ما در Kandu Store تلاش می‌کنیم تجربه‌ای زیبا از خرید لباس زنانه را برای شما فراهم کنیم.</p>
-</section>
-
-<footer id="contact">
-<h3>KANDU STORE</h3>
-<p>برای ارتباط و ثبت سفارش با ما در تماس باشید.</p>
-<p>© تمامی حقوق برای Kandu Store محفوظ است.</p>
-</footer>
-
+<main>
+<section class="hero" id="home"><div class="hero-photo"><img src="images/product-2.webp" alt="لباس شب ماکسی سبز زیتونی با تزئینات ظریف"></div><div class="hero-copy"><div class="eyebrow">K A N D U&nbsp; S T O R E</div><h1>مجموعه جدید</h1><p>لباس‌های مجلسی و کت‌وشلوار زنانه</p><div class="ornament">──── ❖ ────</div><a href="#products" class="cta">مشاهده محصولات <span>‹</span></a></div></section>
+<div class="benefits"><div class="benefit"><b>♧</b><span>ارسال و پیگیری سفارش</span></div><div class="benefit"><b>◇</b><span>انتخاب‌های خاص و شیک</span></div><div class="benefit"><b>♧</b><span>پشتیبانی و مشاوره</span></div><div class="benefit"><b>✧</b><span>توجه به جزئیات و کیفیت</span></div></div>
+<section class="products-section" id="products"><div class="section-title"><h2>منتخب کندو</h2></div><div class="product-grid">
+<article class="product"><div class="product-image"><img src="images/product-1.webp" alt="کت‌وشلوار مجلسی مشکی با گلدوزی سفید"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>کت‌وشلوار مجلسی مشکی</h3><button class="details" onclick="showDetails('کت‌وشلوار مجلسی مشکی')">مشاهده جزئیات</button></article>
+<article class="product"><div class="product-image"><img src="images/product-2.webp" alt="ماکسی مجلسی سبز زیتونی سنگ‌دوزی‌شده"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>ماکسی مجلسی سبز زیتونی</h3><button class="details" onclick="showDetails('ماکسی مجلسی سبز زیتونی')">مشاهده جزئیات</button></article>
+<article class="product"><div class="product-image"><img src="images/product-3.webp" alt="کت‌وشلوار مجلسی آبی روشن"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>کت‌وشلوار مجلسی آبی روشن</h3><button class="details" onclick="showDetails('کت‌وشلوار مجلسی آبی روشن')">مشاهده جزئیات</button></article>
+<article class="product"><div class="product-image"><img src="images/product-4.webp" alt="کت‌وشلوار مجلسی سفید"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>کت‌وشلوار مجلسی سفید</h3><button class="details" onclick="showDetails('کت‌وشلوار مجلسی سفید')">مشاهده جزئیات</button></article>
+<article class="product"><div class="product-image"><img src="images/product-5.webp" alt="ماکسی مجلسی شامپاینی"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>ماکسی مجلسی شامپاینی</h3><button class="details" onclick="showDetails('ماکسی مجلسی شامپاینی')">مشاهده جزئیات</button></article>
+<article class="product"><div class="product-image"><img src="images/product-6.webp" alt="ماکسی مجلسی مشکی"><button class="heart" aria-label="افزودن به علاقه‌مندی" onclick="toggleHeart(this)">♡</button></div><h3>ماکسی مجلسی مشکی</h3><button class="details" onclick="showDetails('ماکسی مجلسی مشکی')">مشاهده جزئیات</button></article>
+</div></section>
+<section class="promo"><div class="english">K A N D U&nbsp; S T O R E</div><h2>انتخابی خاص برای مراسم‌های ویژه</h2><div class="ornament">──── ❖ ────</div></section>
+<section class="about" id="about"><h2>درباره کندو</h2><p>در کندو، مجموعه‌ای از لباس‌های شب و پوشاک مجلسی زنانه را با نگاهی به ظرافت، زیبایی و سلیقه خاص گرد هم آورده‌ایم. برای آگاهی از قیمت، سایزبندی و موجودی هر محصول با ما در ارتباط باشید.</p></section>
+</main>
+<footer id="contact"><div class="brand-name">KANDU STORE</div><div>کندو | لباس شب و پوشاک مجلسی</div><p>برای اطلاع از قیمت و ثبت سفارش، از طریق راه‌های ارتباطی فروشگاه با ما تماس بگیرید.</p><small>© تمامی حقوق برای کندو محفوظ است.</small></footer>
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeDetails()"><div class="modal-card"><h3 id="modalTitle">جزئیات محصول</h3><p>برای اطلاع از قیمت، سایزبندی و موجودی این محصول، لطفاً با فروشگاه کندو در ارتباط باشید.</p><button onclick="closeDetails()">متوجه شدم</button></div></div>
 <script>
-let cart=[];
-function addToCart(name,price){
-cart.push({name,price});
-document.getElementById('cartItems').innerText=
-cart.map((item,i)=>(i+1)+'. '+item.name).join(' | ');
-let total=cart.reduce((sum,item)=>sum+item.price,0);
-document.getElementById('total').innerText=
-'مجموع: '+total.toLocaleString('fa-IR')+' تومان';
-}
+function toggleHeart(button){button.textContent=button.textContent==='♡'?'♥':'♡';button.style.color=button.textContent==='♥'?'#a34d4d':'#403329'}
+function showDetails(name){document.getElementById('modalTitle').textContent=name;document.getElementById('detailModal').classList.add('open')}
+function closeDetails(){document.getElementById('detailModal').classList.remove('open')}
 </script>
-</body>
-</html>
+</body></html>
